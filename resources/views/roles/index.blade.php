@@ -49,6 +49,7 @@
         @keydown.escape.window="createOpen = false; editOpen = false; deleteOpen = false"
     >
         <div class="flex flex-wrap items-start justify-between gap-4">
+            // A component for displaying the roles heading and description
             <div>
                 <h2 class="text-base font-semibold">All roles</h2>
                 <p class="mt-1 max-w-xl text-sm text-slate-600 dark:text-slate-400">
@@ -64,6 +65,7 @@
             </button>
         </div>
 
+        // A component for displaying the roles table
         <div class="mt-8 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
             <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700">
                 <thead class="bg-slate-50 dark:bg-slate-800/50">
@@ -130,8 +132,11 @@
             </table>
         </div>
 
+        // A component for displaying the create role modal
         @include('roles.partials.modal-create')
+        // A component for displaying the edit role modal
         @include('roles.partials.modal-edit')
+        // A component for displaying the delete role modal
         @include('roles.partials.modal-delete')
     </div>
 @endsection

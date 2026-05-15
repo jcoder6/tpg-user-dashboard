@@ -10,7 +10,7 @@ use Illuminate\View\View;
 
 class RoleController extends Controller
 {
-    public function index(): View
+    public function index(): View // A function to display the roles index page
     {
         $roles = Role::query()
             ->withCount('users')
@@ -20,7 +20,7 @@ class RoleController extends Controller
         return view('roles.index', compact('roles'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse // A function to create a new role
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -40,7 +40,7 @@ class RoleController extends Controller
             ->with('status', 'Role created successfully.');
     }
 
-    public function update(Request $request, Role $role): RedirectResponse
+    public function update(Request $request, Role $role): RedirectResponse // A function to update a role
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -60,7 +60,7 @@ class RoleController extends Controller
             ->with('status', 'Role updated successfully.');
     }
 
-    public function destroy(Role $role): RedirectResponse
+    public function destroy(Role $role): RedirectResponse // A function to delete a role
     {
         $role->delete();
 

@@ -12,7 +12,7 @@ use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function index(): View
+    public function index(): View // A function to display the users index page
     {
         $users = User::query()
             ->with('role')
@@ -24,7 +24,7 @@ class UserController extends Controller
         return view('users.index', compact('users', 'roles'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse // A function to create a new user
     {
         $request->merge([
             'role_id' => $request->filled('role_id') ? $request->input('role_id') : null,
@@ -43,7 +43,7 @@ class UserController extends Controller
             ->with('status', 'User created successfully.');
     }
 
-    public function update(Request $request, User $user): RedirectResponse
+    public function update(Request $request, User $user): RedirectResponse // A function to update a user
     {
         $request->merge([
             'role_id' => $request->filled('role_id') ? $request->input('role_id') : null,
@@ -73,7 +73,7 @@ class UserController extends Controller
             ->with('status', 'User updated successfully.');
     }
 
-    public function destroy(User $user): RedirectResponse
+    public function destroy(User $user): RedirectResponse // A function to delete a user
     {
         if ($user->id === Auth::id()) {
             return redirect()->route('users.index')
