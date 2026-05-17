@@ -58,7 +58,7 @@
         @endif
     >
         <div class="flex flex-wrap items-start justify-between gap-4">
-            // A component for displaying the users heading and description
+            {{-- Page title and description --}}
             <div>
                 <h2 class="text-base font-semibold">All users</h2>
                 <p class="mt-1 max-w-xl text-sm text-slate-600 dark:text-slate-400">
@@ -70,7 +70,7 @@
                 </p>
             </div>
             @if ($isAdministrator)
-                // A component for displaying the add user button
+                {{-- Open create-user modal --}}
                 <button
                     type="button"
                     class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500"
@@ -81,7 +81,7 @@
             @endif
         </div>
 
-        // A component for displaying the users table
+        {{-- Users table --}}
         <div class="mt-8 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
             <table class="min-w-full divide-y divide-slate-200 dark:divide-slate-700">
                 <thead class="bg-slate-50 dark:bg-slate-800/50">
@@ -156,11 +156,9 @@
         </div>
 
         @if ($isAdministrator)
-            // A component for displaying the create user modal
+            {{-- User CRUD modals (Alpine state on parent) --}}
             @include('users.partials.modal-create')
-            // A component for displaying the edit user modal
             @include('users.partials.modal-edit')
-            // A component for displaying the delete user modal
             @include('users.partials.modal-delete')
         @endif
     </div>

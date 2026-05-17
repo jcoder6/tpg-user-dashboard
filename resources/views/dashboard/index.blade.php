@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="space-y-8">
-        // A component for displaying the total number of users and roles
+        {{-- Summary: totals and signed-in user --}}
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Total users</p>
@@ -28,7 +28,7 @@
             </div>
         </div>
 
-        // A component for displaying the roles and member counts
+        {{-- Roles breakdown and recent users --}}
         <div class="grid gap-6 lg:grid-cols-2">
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">Roles &amp; member counts</h2>
@@ -50,7 +50,7 @@
                 </ul>
             </div>
 
-            // A component for displaying the recent users
+            {{-- Recent users table --}}
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <h2 class="text-base font-semibold text-slate-900 dark:text-slate-100">Recent users</h2>
                 <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Latest accounts in the system.</p>

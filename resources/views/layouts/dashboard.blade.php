@@ -26,7 +26,7 @@
     @endphp
     <body class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
         <div class="flex min-h-screen">
-            // A component for displaying the sidebar
+            {{-- Sidebar: branding and primary nav --}}
             <aside
                 class="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white md:flex dark:border-slate-800 dark:bg-slate-900"
             >
@@ -87,7 +87,7 @@
                 </div>
             </aside>
 
-            // A component for displaying the header
+            {{-- Main column: header, mobile nav, page content --}}
             <div class="flex min-w-0 flex-1 flex-col">
                 <header class="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90 md:px-8">
                     <div class="flex min-w-0 items-center gap-3">
@@ -137,7 +137,7 @@
                     </div>
                 </header>
 
-                // A component for displaying the navigation
+                {{-- Mobile: section tabs --}}
                 <nav class="flex gap-2 border-b border-slate-200 bg-white px-3 py-2 md:hidden dark:border-slate-800 dark:bg-slate-900" aria-label="Sections">
                     <a
                         href="{{ route('dashboard') }}"
@@ -173,7 +173,7 @@
                     @endif
                 </nav>
 
-                // A component for displaying the content
+                {{-- Flash messages and @yield('content') --}}
                 <main class="flex-1 p-4 md:p-8">
                     @if (session('status'))
                         <div
